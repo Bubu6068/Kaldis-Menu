@@ -1,9 +1,16 @@
+<?php
+    $adminCustomLogo = (new \App\Repositories\SettingsRepository())->get('custom_logo', '');
+    $adminHasCustomLogo = !empty($adminCustomLogo) && file_exists(BASE_PATH . '/public/' . ltrim($adminCustomLogo, '/'));
+    $adminFaviconUrl = $adminHasCustomLogo ? asset_url($adminCustomLogo) : asset_url('assets/images/kaldis-brand-crest.svg');
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e($title ?? 'Kaldis Coffee Admin') ?></title>
+    <link rel="icon" href="<?= e($adminFaviconUrl) ?>">
+    <link rel="apple-touch-icon" href="<?= e($adminFaviconUrl) ?>">
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,10 +28,6 @@
         <aside class="admin-sidebar" id="adminSidebar">
             <div class="sidebar-header p-3 d-flex align-items-center justify-content-between">
                 <a href="<?= base_url('admin/dashboard') ?>" class="text-decoration-none d-flex align-items-center gap-2">
-                    <?php
-                        $adminCustomLogo = (new \App\Repositories\SettingsRepository())->get('custom_logo', '');
-                        $adminHasCustomLogo = !empty($adminCustomLogo) && file_exists(BASE_PATH . '/public/' . ltrim($adminCustomLogo, '/'));
-                    ?>
                     <?php if ($adminHasCustomLogo): ?>
                         <div class="brand-logo-wrap rounded-circle overflow-hidden shadow-sm d-flex align-items-center justify-content-center bg-transparent" style="width: 36px; height: 36px; flex-shrink: 0; padding: 0;">
                             <img src="<?= base_url($adminCustomLogo) ?>" alt="Logo" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">

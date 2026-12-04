@@ -7,7 +7,8 @@
         }
     }
     $customLogo = $settings['custom_logo']['value'] ?? ''; 
-    $hasCustomLogo = !empty($customLogo);
+    $hasCustomLogo = !empty($customLogo) && file_exists(BASE_PATH . '/public/' . ltrim($customLogo, '/'));
+    $faviconUrl = $hasCustomLogo ? asset_url($customLogo) : asset_url('assets/images/kaldis-brand-crest.svg');
     $gaEnabled = ($settings['google_analytics_enabled']['value'] ?? '0') === '1';
     $gaId = trim($settings['google_analytics_id']['value'] ?? '');
 ?>
@@ -18,6 +19,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <meta name="theme-color" content="#23160e">
     <title><?= e($title ?? 'Kaldis Coffee PLC — Digital Menu') ?></title>
+    <link rel="icon" href="<?= e($faviconUrl) ?>">
+    <link rel="apple-touch-icon" href="<?= e($faviconUrl) ?>">
 
     <?php if ($gaEnabled && !empty($gaId)): ?>
     <!-- Google Analytics (GA4) -->
